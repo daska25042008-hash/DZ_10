@@ -1,20 +1,18 @@
-﻿using BankLibrary;
-namespace DZ_10
+﻿
+using System;
+using DZ_10;
+class Program
 {
-    class Program
+    static void Main()
     {
-        static void Main(string[] args)
-        {
-            AccountFactory factory = new AccountFactory();
-            int num1 = factory.CreateAccount();
-            int num2 = factory.CreateAccount(5000, AccountType.Current);
-            int num3 = factory.CreateAccount(10000, AccountType.Savings);
-            Console.WriteLine("Созданы счета:");
-            Console.WriteLine(num1);
-            Console.WriteLine(num2);
-            Console.WriteLine(num3);
-            factory.CloseAccount(num1);
-            factory.CloseAccount(10);
-        }
+        int num1 = Creator.CreateBuild(30, 10, 100, 2);
+        int num2 = Creator.CreateBuild(45, 15, 150, 3);
+        int num3 = Creator.CreateBuild();
+        Console.WriteLine("Номер первого здания: " + num1);
+        Console.WriteLine("Номер второго здания: " + num2);
+        Console.WriteLine("Номер третьего здания: " + num3);
+        Creator.DeleteBuild(num2);
+        Creator.DeleteBuild(10);
     }
 }
+
