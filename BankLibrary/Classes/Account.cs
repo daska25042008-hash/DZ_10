@@ -1,6 +1,5 @@
 using System;
-using DZ_10.Models;
-namespace DZ_10.Classes
+namespace BankLibrary
 {
     internal class Account
     {

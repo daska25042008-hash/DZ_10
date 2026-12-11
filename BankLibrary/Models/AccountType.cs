@@ -1,6 +1,6 @@
-namespace DZ_10.Models
+namespace BankLibrary
 {
-    internal enum AccountType
+    public enum AccountType
     {
         Current = 1,
         Savings = 2

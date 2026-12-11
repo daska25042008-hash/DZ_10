@@ -1,8 +1,8 @@
+using System;
 using System.Collections;
-using DZ_10.Models;
-namespace DZ_10.Classes
+namespace BankLibrary
 {
-    internal class AccountFactory
+    public class AccountFactory
     {
         private Hashtable accounts = new Hashtable();
         public int CreateAccount()
