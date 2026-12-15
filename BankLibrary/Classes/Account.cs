@@ -1,7 +1,7 @@
 using System;
 namespace BankLibrary
 {
-    internal class Account
+    public class Account
     {
         private static int count = 0;
         private int num;
@@ -12,11 +12,11 @@ namespace BankLibrary
             count++;
             return count;
         }
-        internal Account()
+        public Account()
         {
             num = NextNum();
         }
-        internal Account(double m, AccountType t)
+        public Account(double m, AccountType t)
         {
             num = NextNum();
             money = m;
@@ -66,6 +66,34 @@ namespace BankLibrary
         public AccountType GetTypeAccount()
         {
             return type;
+        }
+        public static bool operator ==(Account a, Account b)
+        {
+            if (ReferenceEquals(a, b))
+                return true;
+            if (ReferenceEquals(a, null) || ReferenceEquals(b, null))
+                return false;
+            return a.num == b.num &&
+                   a.money.Equals(b.money) &&
+                   a.type == b.type;
+        }
+        public static bool operator !=(Account a, Account b)
+        {
+            return !(a == b);
+        }
+        public override bool Equals(object? obj)
+        {
+            if (obj is Account account)
+                return this == account;
+            return false;
+        }
+        public override int GetHashCode()
+        {
+            return HashCode.Combine(num, money, type);
+        }
+        public override string ToString()
+        {
+            return $"Номер счета: {num}, баланс: {money}, тип: {type}";
         }
     }
 }
