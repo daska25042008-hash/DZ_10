@@ -5,20 +5,28 @@ namespace DZ_10
     {
         static void Main(string[] args)
         {
-            Complex a = new Complex(3, 2);
-            Complex b = new Complex(1, 4);
-            Console.WriteLine("Первое число: " + a);
-            Console.WriteLine("Второе число: " + b);
+            Book[] books = new Book[]
+            {
+                new Book("Война и мир", "Толстой", "Эксмо"),
+                new Book("Преступление и наказание", "Достоевский", "АСТ"),
+                new Book("Мастер и Маргарита", "Булгаков", "Эксмо"),
+                new Book("Евгений Онегин", "Пушкин", "Азбука")
+            };
+            BookContainer container = new BookContainer(books);
+            Console.WriteLine("Исходный список книг:");
+            container.PrintBooks();
             Console.WriteLine();
-            Console.WriteLine("Сложение: " + (a + b));
-            Console.WriteLine("Вычитание: " + (a - b));
-            Console.WriteLine("Умножение: " + (a * b));
+            Console.WriteLine("Сортировка по названию:");
+            container.Sort(BookContainer.CompareByTitle);
+            container.PrintBooks();
             Console.WriteLine();
-            Console.WriteLine("Проверка равенства:");
-            Console.WriteLine("a == b: " + (a == b));
-            Console.WriteLine("a != b: " + (a != b));
-            Complex c = new Complex(3, 2);
-            Console.WriteLine("a == c: " + (a == c));
+            Console.WriteLine("Сортировка по автору:");
+            container.Sort(BookContainer.CompareByAuthor);
+            container.PrintBooks();
+            Console.WriteLine();
+            Console.WriteLine("Сортировка по издательству:");
+            container.Sort(BookContainer.CompareByPublisher);
+            container.PrintBooks();
         }
     }
 }
